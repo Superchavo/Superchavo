@@ -15,6 +15,18 @@ Description: A beautiful, ultra-fast custom system splash screen for Termux
  featuring a high-contrast metallic Tux, device hardware specs, and dual 
  automated interactive launch slots.
 
+Package: brux
+Architecture: aarch64
+Version: 0.3.14
+Maintainer: NeeXtra Repo
+Filename: ./pool/brux_0.3.14_aarch64.deb
+Size: 2035084
+MD5sum: 1305e4f16538bd54d54e187a5d91e697
+SHA1: 9471ed08668cf832871e6b5cf4ddb08ac3b6c0dd
+SHA256: 03248f09f883443ac9644e103e50cde2476dd11400d3efe8bc74aa690ff043c2
+SHA512: a11d119c72f4cd07db32ec9cb5b413fa598e201a1185abedffa735565846447b0de381e1f955c85f5e63a886d6b2165ce8e4925ff546144c79473c777cec1351
+Description: Brux GDK Runtime for Termux
+
 Package: kalk-qt
 Architecture: all
 Version: 1.0.0
@@ -32,18 +44,18 @@ Description: Kalk, the new calculator for KDE
 
 Package: neextra-keyring
 Architecture: all
-Version: 1.0.11
+Version: 1.0.13
 Priority: optional
 Section: admin
 Maintainer: NeeXtra Repo
 Installed-Size: 50
 Depends: gnupg
-Filename: ./pool/neextra-keyring_1.0.11_all.deb
-Size: 3260
-MD5sum: 845b51fbeed271b8d61ef3af361eeaf3
-SHA1: bc59711613632e696d5248a3b6d1e87b216b1ae1
-SHA256: f54d1cb069e52d8f424074e3b2000dc49f890dad944f4870d0bf21be945dffce
-SHA512: 073b359d5bbde6c777b788c7a21fb968f985335e994e9b7215afaf0910b2b87b348b6a2148153210e1d0d7cc1e647af91569c3db91e9d448eb036068e144a86b
+Filename: ./pool/neextra-keyring_1.0.13_all.deb
+Size: 3280
+MD5sum: 80f23d54a80c5d18767283b79e10987a
+SHA1: 41ba40e2f03bf409a85bf68447f1b43b72c18c5c
+SHA256: d36814f0fb845ca893eb5588485f02ce8f2d85faf008972b91ea7700c64161c1
+SHA512: a1deb6b676b039d0cb5bf6912105268a77cace0e83091224fbf75f78772bfdb1cdf6984184f8225e19c649d3f98c08f0893c1c2a05f31cf822a29d651da76f10
 Homepage: https://github.com/Superchavo/Superchavo
 Description: GPG key archive for NeeXtra Repo
  This package contains the digital signature public key (NeextraKey.gpg) used to verify NeeXtra Repo packages.
