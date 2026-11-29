@@ -35,7 +35,7 @@ fi
 
 echo -e "\033[1;32m[⚙] Config: Registering repository source...\033[0m"
 mkdir -p "$PREFIX/etc/apt/sources.list.d"
-echo "deb [signed-by=$PREFIX/etc/apt/trusted.gpg.d/neextrarepo.gpg] https://superchavo.is-a.dev/NeeXtraRepo neextra neextra" > "$PREFIX/etc/apt/sources.list.d/neextra.list"
+echo "deb [signed-by=$PREFIX/etc/apt/trusted.gpg.d/neextrarepo.gpg] https://superchavo.is-a.dev/NeeXtraRepo ./" > "$PREFIX/etc/apt/sources.list.d/neextra.list"
 
 echo -e "\033[1;32m[▲] Sync: Updating package index and upgrading system...\033[0m"
 apt update

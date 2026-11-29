@@ -44,18 +44,18 @@ Description: Kalk, the new calculator for KDE
 
 Package: neextra-keyring
 Architecture: all
-Version: 1.0.13
+Version: 1.0.15
 Priority: optional
 Section: admin
 Maintainer: NeeXtra Repo
 Installed-Size: 50
 Depends: gnupg
-Filename: ./pool/neextra-keyring_1.0.13_all.deb
+Filename: ./pool/neextra-keyring_1.0.15_all.deb
 Size: 3280
-MD5sum: 80f23d54a80c5d18767283b79e10987a
-SHA1: 41ba40e2f03bf409a85bf68447f1b43b72c18c5c
-SHA256: d36814f0fb845ca893eb5588485f02ce8f2d85faf008972b91ea7700c64161c1
-SHA512: a1deb6b676b039d0cb5bf6912105268a77cace0e83091224fbf75f78772bfdb1cdf6984184f8225e19c649d3f98c08f0893c1c2a05f31cf822a29d651da76f10
+MD5sum: 34295c237b01323803a41337dccf0e8c
+SHA1: 2f4b4ffe69ed3cf4654ec6902dd3e1b2161bdffc
+SHA256: e333bbf68c514b59bccc335da8d22750f2d90f5c3f5d458c4db0183644564c90
+SHA512: 9fac058fd19d439f736aea6b059de48fb31c6e69e64a044d98e64b07d39aa0f6c4ece98037904412e657e679c684997d71a4bd7753076e1720728110bb49d018
 Homepage: https://github.com/Superchavo/Superchavo
 Description: GPG key archive for NeeXtra Repo
  This package contains the digital signature public key (NeextraKey.gpg) used to verify NeeXtra Repo packages.

@@ -4,46 +4,46 @@ Hash: SHA256
 Architectures: aarch64 all
 Codename: neextra
 Components: neextra
-Date: Sun, 29 Nov 2026 00:12:59 +0000
+Date: Sun, 29 Nov 2026 00:35:01 +0000
 Description: The neextrarepo!
 Label: NeeXtra Repo
 Origin: NeeXtra Repo
 Suite: NeextraReleases
 Version: 1.0
 MD5Sum:
- 5f64c02489422b1e473de423634d4fc5             3750 Packages
- 1396ae3602b4564574b2b1d86617722e             1988 Packages.gz
- 25ceca2d99c46de40989f7f3c9a0aac7             2020 Packages.xz
- 000a25b0226873db9f1989a1d8bb87e4              210 Release
+ dea6d9ff79f3cb3929d8f98e640de0e3             3750 Packages
+ 9f7a1b73fc58f0dbd90beafa3937636b             1990 Packages.gz
+ 0fd24694fc62397dc0d917e615735b28             2020 Packages.xz
+ e16188a886ae24a5a20f9788cd0d51ff              210 Release
 SHA1:
- 23c917e7866b1edbbace7425cd0edff1e2bc601e             3750 Packages
- edc82b4e84dc94b295bef12a54f382c9d45dfae2             1988 Packages.gz
- b0072b259bf0b74c6840e13f1723b737172ca708             2020 Packages.xz
- 0badd0f4f24fea5087ef6eb7611e200e9721f301              210 Release
+ 991a33456590ea308a85b616ad0b76cf1fbf5e64             3750 Packages
+ b773a1ba52d8de63dfd18176caf546dbfc7b0d18             1990 Packages.gz
+ 4cc3b02ef4bd831e556f3904049d27539c5e3d88             2020 Packages.xz
+ ad7a0f7bf12693400e7efb01de4545eccf472aa1              210 Release
 SHA256:
- c4bcdeb728cfcaeb8426948d257bb9e975561b744b6d1da7619968e2ec6528e4             3750 Packages
- 24679c085e077d99e243322774cc6b861aa4b690be0e55f8ce657b3d463b0e46             1988 Packages.gz
- f922c97d22b0a6922448c142d55deee180cb8215ea90fc2940bba5bf7917a79c             2020 Packages.xz
- fa07fb9aae4ee40073bfccba76bc382cafcf2202cd64ecd29222ded9596d8ae4              210 Release
+ fbb18d977b193f95bbee8985eddfacfe4d9311cbd651c9a91b6905f60580ae13             3750 Packages
+ a9abcc2d2c51d1b5db1239d86a180b34eaa82fb3428718742bfca7a9ba34f4f8             1990 Packages.gz
+ fd64eccb9cee894744ad4640b48abc689ecd16ea572ef9166739b22121263c54             2020 Packages.xz
+ 073071ea46d74b9c45cae578dd59d7ca932c5b2164b0f4b882d38fcf89ac17a7              210 Release
 SHA512:
- 122f309762eeccb5c97ccac9185fd29a15c645315abcadf5fa6784d52463f6a3d6a98c462008dcf3ceb739644ea772b773e5bb04a6e39583c081e715d926150e             3750 Packages
- 58a3a8b182219176c55dc9c2f5731d72afee9b8c381799f57ac3a3c7b108d3a67f66cbdbea1a2468139a27c784a039d7d39f6e98d86ee059440e8090c9f5b7e2             1988 Packages.gz
- c7445d3cdea4d81c819c324efdd8c4b2bf3e60d77dcc9b30604019ab1ac0abf098416e0452322892619545fed1b7de489c4e9723edb2a673e94d630a7ce51564             2020 Packages.xz
- f9f7ec17fdef43de70de30a699ae0186f47bd242f392ed3c611df814773e08f8c2e0b0b9d1783e69f7143998841a5867d397e80f969fc4b1c5774bdb47de7867              210 Release
+ b2e0eb0fd29546c9fca15c27625ab7954b292bad70f4299a553a4362840de679acb771954bd5765073708ffa2e3b8a2f33336fe52fca6c55688ecc6fe0dabbe0             3750 Packages
+ 4fcfaee46c2ebaf0d8cdfddc09859abf0362b342e73bb2575ac2d5e0a5aa16dce60871bb1e20c376d6329cf34feee095414b9a096cc9098fcd5207969d99e840             1990 Packages.gz
+ f64c493cac9e0020e33574550882f698b8adbc596f580d420ac2664f431b3bfd35d427e72b9dda463302854b51524597c5c17a54183be2cc9aa906fc5db39e5d             2020 Packages.xz
+ b4be23414c3ca01843677aa237a29167a6d252ed4eecaab08a6455e6e01de6a1e853531377fae43d40bf67d01f105efe9ce225f1f2267b21b64ef24a9d062e45              210 Release
 -----BEGIN PGP SIGNATURE-----
 
-iQJPBAEBCAA5FiEEwmaSpYVSuHsm8lDjvidKs+b/8bIFAmsLbgsbFIAAAAAABAAO
-bWFudTIsMi41KzEuMTIsMywyAAoJEL4nSrPm//GyW8oP/1Qb2qN5uqCfoeJ2216G
-dOFdZdu+RAK9cJtQ3F18vYC9ou08C3KFpG19EaP9tm8hDlTyJH5ip9fJCvNXmsA4
-RIOBYCpCQDn303p0vK/IKBE39ZRaH98peOgoGb2a2PS2MDLWXaFzP3/W8XTV3FhP
-puCufs3xdZMPDAxgh5+WKsA1ddQ7GFyhAvzqm+YXZKVFKeMfs7gR6q+3mocxbrnb
-FhNeOaZR0ZbF6ROeC32dkrB6NIchuelAW7EWTWGoJ7AGU+HwswoeO7TBCFWTV37s
-1CCaRSoQa8NSTestAuRgdNQgoFkqRG4cjfYCWLBd3Ichp2laR1cZOkTbesPvtcPC
-PriQSIc1vfFfgMfEtWLH90ia6YtQ+JC21hTHt8hqlKWtWfNqwlvCy44V5to5qgu5
-HLQq4YBcNgwvtMuogvG2tX3SU9/129OHsli3gWvToixEglcFdyqvS78t57fQeDX/
-4B50nHJ1BQfLAC4Cn4xTrBt14XTuFfoO76a6tiMQDwowV+8U8oXmqvLKHi5+ZqCP
-R864aWTbWWQ7jLm1BxOmsVPqT/ZgCY083nWM0m1IDIv566Dk6xU1wak4VvmxBhWr
-XjMQ6YlVbmHaoVr14HlVQAy4fOXkOl5XwFjSLfUaZeR9KNO0mbT3nM0ojD3ajZk6
-aAF4AqFKudiwrJ/EuvEraZSC
-=K/hA
+iQJPBAEBCAA5FiEEwmaSpYVSuHsm8lDjvidKs+b/8bIFAmsLczUbFIAAAAAABAAO
+bWFudTIsMi41KzEuMTIsMywyAAoJEL4nSrPm//GyNhYP/2fhpiz8m11d9yX1ZHfU
+2cUtCzUHbZ1N5WorlCgWCn1r644vkuIpBN8Z1QQxM/KaZxfZwmk+tsIhJMvjHi3x
+MJKAScp+8C4ANOG0rFGn+fTxBcEZdp5qUtit7TdJeHogKOdNPTCf1YKDVLQ/Xqlb
+NSzxii7JAIMoXg0OvIGbEtMxxHn3gV3G7EJXkM+pw/W7Gj/AMivHioP7HVUun7ne
+SjDnVftddQB5oKYmlfnWmjV0BsXT6tFf0gdWS9QJPUuEm/4snCKBwTQGwsAonZcm
+GDr/CNq1zkFB1lknxo5T24NmC5zqvVNKQlnmDieJfY9OQ7ORAVQgIqFibOS2lt9L
+ncI52XGB3UjdZMhzrrQw+55dTnkAh9HKvneQMC8arXzh4U6YogfT/rlNkFOjI5Fl
+oJB1URuSRmmOvF07S3gx2Jp0WVcX2rOVNifZvS8qS3H6vcC+MSt00YTM8D0Rr/qY
+PC7WiycqbF/8IDtvzJ/hlH70SrMMfIkXpbou1Tn/MYNdRXyWFCwf2dB8/G1XTDrf
+5WCYrBbtpx8XR4ZWY2XLm1I1xocl2VlxE4TzBIpEWaD+ol6O7eqXZhtglmcH0vFZ
+VGp/EUe0Cq9rygBpDSj1ie13xENY0IHgJLuwxKrnHihoaF8ZZQYo9fMmryqGy8Nu
+XO88IPuyeYfjVRsB5Y0B7FaY
+=c8/1
 -----END PGP SIGNATURE-----
