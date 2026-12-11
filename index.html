@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0878d1">
-  <meta name="description" content="SuperChavo - Linux enthusiast and creator of tools for Linux and Termux.">
-  <title>SuperChavo — Personal Website</title>
+  <meta name="description" content="Superchavo is a Mexican Termux, Windows, and Linux builder who makes things for fun.">
+  <title>Superchavo — Personal Website</title>
   <link rel="icon" href="favi.svg?v=3" type="image/svg+xml">
   <link rel="stylesheet" href="7.css">
   <style>
@@ -167,6 +167,17 @@
       font-size: 28px;
       font-weight: 400;
       letter-spacing: -0.5px;
+    }
+
+    .name-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mexico-flag {
+      font-size: 22px;
+      letter-spacing: 0;
     }
 
     .hero p {
@@ -473,7 +484,7 @@
     <nav class="desktop-icons" aria-label="Desktop shortcuts">
       <button class="desktop-icon" type="button" data-open="profile-window">
         <span class="icon"><img src="profile.jpeg" alt="" width="34" height="34"></span>
-        <span>SuperChavo</span>
+        <span>Superchavo</span>
       </button>
       <a class="desktop-icon" href="https://github.com/Superchavo" target="_blank" rel="noreferrer">
         <span class="icon">GH</span>
@@ -485,9 +496,9 @@
       </a>
     </nav>
 
-    <section class="window" id="profile-window" role="dialog" aria-label="SuperChavo profile">
+    <section class="window" id="profile-window" role="dialog" aria-label="Superchavo profile">
       <div class="title-bar">
-        <div class="title-bar-text">SuperChavo - Personal</div>
+        <div class="title-bar-text">Superchavo - Personal</div>
         <div class="title-bar-controls">
           <button type="button" aria-label="Minimize" data-action="minimize"></button>
           <button type="button" aria-label="Maximize" data-action="maximize"></button>
@@ -496,11 +507,16 @@
       </div>
       <div class="window-body">
         <header class="hero">
-          <img class="avatar" src="profile.jpeg" alt="SuperChavo">
+          <img class="avatar" src="profile.jpeg" alt="Superchavo">
           <div>
-            <h1>SuperChavo</h1>
-            <p>Linux tinkerer • Termux tools • Open-source maker</p>
-            <p class="tagline">I build useful things and break them apart to learn more.</p>
+            <h1 class="name-line">
+              <span>Superchavo</span>
+              <span class="mexico-flag" role="img" aria-label="Mexican flag">🇲🇽</span>
+            </h1>
+            <p class="tagline">
+              Hello! I'm Superchavo, a Termux/Windows/Linux builder who makes things for fun!
+              I've made a lot of things! Feel free to check them out and the ones below! I'm Mexican.
+            </p>
           </div>
         </header>
         <div class="content">
@@ -533,7 +549,7 @@
           </div>
         </div>
         <div class="status-bar">
-          <p class="status-bar-field">Profile: SuperChavo</p>
+          <p class="status-bar-field">Profile: Superchavo</p>
           <p class="status-bar-field">Linux / Open Source</p>
         </div>
       </div>
@@ -571,7 +587,7 @@
         <path fill="#ffba08" d="M16 16.8h14v14.1l-14-2z"/>
       </svg>
     </button>
-    <button class="task active" id="profile-task" type="button" data-open="profile-window">SuperChavo - Personal</button>
+    <button class="task active" id="profile-task" type="button" data-open="profile-window">Superchavo - Personal</button>
     <div class="tray">
       <span>Linux</span>
       <time id="clock">00:00</time>
