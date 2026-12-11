@@ -1,42 +1,416 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="tui-bg-blue-black">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rebuilding the Website</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="NeeXtra Repo: community packages and tools for Termux.">
+  <meta name="theme-color" content="#000080">
+  <title>NeeXtra Repo — Termux Packages</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="tuicss.min.css">
   <style>
     * {
-      margin: 0;
-      padding: 0;
       box-sizing: border-box;
     }
+
     body {
-      height: 100vh;
+      min-width: 320px;
+      margin: 0;
+      padding: 18px;
+      font-family: "Courier New", monospace;
+    }
+
+    .site-shell {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+    }
+
+    .top-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 12px;
+      color: #fff;
+      font-size: 13px;
+    }
+
+    .top-line span:last-child {
+      white-space: nowrap;
+    }
+
+    .repo-window {
+      padding: 8px;
+      text-align: left;
+    }
+
+    .repo-fieldset {
+      padding: 14px;
+    }
+
+    .repo-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 10px 4px 16px;
+    }
+
+    .repo-header h1 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 4vw, 38px);
+      line-height: 1.1;
+    }
+
+    .repo-header p {
+      max-width: 680px;
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .repo-logo {
+      display: grid;
+      flex: 0 0 66px;
+      width: 66px;
+      height: 66px;
+      place-items: center;
+      border: 2px solid #fff;
+      color: #fff;
+      font-size: 24px;
+      font-weight: bold;
+      box-shadow: 4px 4px 0 #000;
+    }
+
+    .navigation {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.6);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+    }
+
+    .navigation .tui-button {
+      min-width: 0;
+      text-decoration: none;
+    }
+
+    .section {
+      margin-top: 18px;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin: 0 0 10px;
+      font-size: 17px;
+    }
+
+    .section-title small {
+      font-size: 12px;
+      font-weight: normal;
+    }
+
+    .install-panel {
+      margin-top: 16px;
+    }
+
+    .install-panel .tui-panel-header {
+      font-weight: bold;
+    }
+
+    .install-panel .tui-panel-content {
+      line-height: 1.55;
+    }
+
+    .command-row {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .command-row code {
+      display: flex;
+      flex: 1;
+      min-width: 0;
+      align-items: center;
+      padding: 8px 10px;
+      border: 1px solid #000;
+      background: #000;
+      color: #7cff7c;
+      overflow-wrap: anywhere;
+      user-select: all;
+    }
+
+    .copy-button {
+      min-width: 92px;
+    }
+
+    .copy-status {
+      min-height: 1.4em;
+      margin: 4px 0 0;
+    }
+
+    .package-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr));
+      gap: 12px;
+    }
+
+    .package-card {
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      background-color: #0f172a;
-      color: #f8fafc;
-      font-family: system-ui, -apple-system, sans-serif;
-      text-align: center;
-      padding: 20px;
+      min-height: 205px;
+      padding: 12px;
+      border: 1px solid #fff;
+      background: #000080;
+      color: #fff;
+      box-shadow: 3px 3px 0 #000;
     }
-    h1 {
-      font-size: 2.5rem;
-      letter-spacing: 1px;
-      margin-bottom: 16px;
+
+    .package-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px dotted #fff;
     }
-    p {
-      font-size: 1.15rem;
-      color: #94a3b8;
-      max-width: 550px;
-      line-height: 1.6;
+
+    .package-heading h3 {
+      margin: 0;
+      color: #fff;
+      font-size: 16px;
+      overflow-wrap: anywhere;
+    }
+
+    .package-version {
+      flex: 0 0 auto;
+      color: #ffff55;
+      font-size: 12px;
+    }
+
+    .architecture {
+      margin: 8px 0;
+      color: #55ffff;
+      font-size: 12px;
+    }
+
+    .package-description {
+      margin: 0 0 14px;
+      line-height: 1.45;
+    }
+
+    .package-card .tui-button {
+      align-self: flex-start;
+      margin-top: auto;
+      min-width: 0;
+      text-decoration: none;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .info-card {
+      padding: 10px;
+      border: 1px solid #fff;
+      line-height: 1.45;
+    }
+
+    .info-card strong {
+      display: block;
+      margin-bottom: 5px;
+      color: #ffff55;
+    }
+
+    .repo-status {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 4px 12px;
+      margin-top: 16px;
+      padding: 6px 8px;
+      background: #0000aa;
+      color: #fff;
+      font-size: 12px;
+    }
+
+    .repo-status a {
+      color: #fff;
+    }
+
+    @media (max-width: 620px) {
+      body {
+        padding: 10px;
+      }
+
+      .repo-fieldset {
+        padding: 10px;
+      }
+
+      .repo-header {
+        gap: 10px;
+      }
+
+      .repo-logo {
+        flex-basis: 48px;
+        width: 48px;
+        height: 48px;
+        font-size: 18px;
+      }
+
+      .command-row {
+        flex-direction: column;
+      }
+
+      .copy-button {
+        align-self: flex-start;
+      }
+
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
-  <h1>COMING SOON</h1>
-  <p>We are remaking the website as it was too ai slop before, the website is now not gonna be a xde thing, the icon wont change but welp, rebuilding the website!</p>
+  <div class="site-shell">
+    <div class="top-line">
+      <span>NEEXTRA / PACKAGE INDEX</span>
+      <span>TERMUX SYSTEM &gt; <time id="clock">--:--:--</time></span>
+    </div>
+
+    <main class="tui-window repo-window">
+      <fieldset class="tui-fieldset repo-fieldset">
+        <legend class="center">NEEXTRA REPOSITORY</legend>
+
+        <header class="repo-header">
+          <div>
+            <h1><span class="cyan-255-text">Nee</span><span class="yellow-255-text">Xtra</span> Repo</h1>
+            <p>
+              Extra packages for Termux, maintained by the NeeXtra community.
+              Browse the catalog, install the repository, and get back to your terminal.
+            </p>
+          </div>
+          <div class="repo-logo" aria-hidden="true">N+</div>
+        </header>
+
+        <nav class="navigation" aria-label="Repository navigation">
+          <a class="tui-button white-255" href="#packages">Packages</a>
+          <a class="tui-button white-255" href="#install">Install guide</a>
+          <a class="tui-button white-255" href="Packages">APT index</a>
+          <a class="tui-button white-255" href="https://github.com/Superchavo/Superchavo" target="_blank" rel="noreferrer">Source on GitHub</a>
+        </nav>
+
+        <section class="section" id="install" aria-labelledby="install-title">
+          <h2 class="section-title" id="install-title">
+            <span><span class="green-255-text">01.</span> Add the repository</span>
+            <small>Termux / Android</small>
+          </h2>
+          <div class="tui-panel cyan-168 black-255-text install-panel">
+            <div class="tui-panel-header">QUICK INSTALL</div>
+            <div class="tui-panel-content">
+              Run the installer in Termux. It configures the signing key and APT source, then refreshes package lists.
+              <div class="command-row">
+                <code id="install-command">pkg install wget -y &amp;&amp; wget -O install_neextra.sh https://superchavo.is-a.dev/NeeXtraRepo/install_neextra.sh &amp;&amp; bash install_neextra.sh</code>
+                <button class="tui-button white-255 copy-button" id="copy-command" type="button">Copy</button>
+              </div>
+              <p class="copy-status" id="copy-status" aria-live="polite"></p>
+              Once configured, install a package with <code>pkg install PACKAGE_NAME</code>.
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="packages" aria-labelledby="packages-title">
+          <h2 class="section-title" id="packages-title">
+            <span><span class="green-255-text">02.</span> Package catalog</span>
+            <small>6 packages indexed</small>
+          </h2>
+          <div class="package-grid">
+            <article class="package-card">
+              <div class="package-heading"><h3>bettersplash</h3><span class="package-version">1.0.0</span></div>
+              <p class="architecture">ARCH: all</p>
+              <p class="package-description">Custom Termux splash screen with system details and interactive launch slots.</p>
+              <a class="tui-button white-255" href="pool/bettersplash_1.0.0_all.deb" download>Download .deb</a>
+            </article>
+            <article class="package-card">
+              <div class="package-heading"><h3>brux</h3><span class="package-version">0.3.14</span></div>
+              <p class="architecture">ARCH: aarch64</p>
+              <p class="package-description">Brux GDK runtime package for Termux.</p>
+              <a class="tui-button white-255" href="pool/brux_0.3.14_aarch64.deb" download>Download .deb</a>
+            </article>
+            <article class="package-card">
+              <div class="package-heading"><h3>kalk-qt</h3><span class="package-version">1.0.0</span></div>
+              <p class="architecture">ARCH: all</p>
+              <p class="package-description">Kalk, a Qt calculator for KDE, packaged for the repository.</p>
+              <a class="tui-button white-255" href="pool/kalk-qt-1.0.0.deb" download>Download .deb</a>
+            </article>
+            <article class="package-card">
+              <div class="package-heading"><h3>neextra-keyring</h3><span class="package-version">1.0.15</span></div>
+              <p class="architecture">ARCH: all</p>
+              <p class="package-description">Public signing key package used to verify NeeXtra repository packages.</p>
+              <a class="tui-button white-255" href="pool/neextra-keyring_1.0.15_all.deb" download>Download .deb</a>
+            </article>
+            <article class="package-card">
+              <div class="package-heading"><h3>termux-dm</h3><span class="package-version">6.1-aurora</span></div>
+              <p class="architecture">ARCH: all</p>
+              <p class="package-description">Termux Display Manager, with desktop-session utilities.</p>
+              <a class="tui-button white-255" href="pool/tdm-version-v6.1-codenamed-aurora.deb" download>Download .deb</a>
+            </article>
+            <article class="package-card">
+              <div class="package-heading"><h3>termux-ezstore</h3><span class="package-version">1.0</span></div>
+              <p class="architecture">ARCH: all</p>
+              <p class="package-description">A graphical package-store helper for new Termux users.</p>
+              <a class="tui-button white-255" href="pool/termux-ezstore-v1.deb" download>Download .deb</a>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="about-title">
+          <h2 class="section-title" id="about-title">
+            <span><span class="green-255-text">03.</span> Repository info</span>
+          </h2>
+          <div class="info-grid">
+            <div class="info-card"><strong>FORMAT</strong>APT / Debian packages</div>
+            <div class="info-card"><strong>CHANNEL</strong>Stable community repository</div>
+            <div class="info-card"><strong>MAINTAINER</strong>NeeXtra Team</div>
+          </div>
+        </section>
+
+        <footer class="repo-status" aria-label="Repository status">
+          <span>STATUS: <span class="green-255-text">ONLINE</span></span>
+          <span>INDEX: <a href="Packages">Packages</a></span>
+          <span>HOME: <a href="../">SuperChavo</a></span>
+        </footer>
+      </fieldset>
+    </main>
+  </div>
+  <script>
+    const installCommand = document.getElementById("install-command").textContent;
+    const copyStatus = document.getElementById("copy-status");
+
+    document.getElementById("copy-command").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(installCommand);
+        copyStatus.textContent = "Installer command copied.";
+      } catch (error) {
+        copyStatus.textContent = "Copy failed. Select the command above and copy it manually.";
+      }
+    });
+
+    function updateClock() {
+      document.getElementById("clock").textContent =
+        new Date().toLocaleTimeString([], { hour12: false });
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
 </body>
 </html>
