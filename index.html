@@ -1,46 +1,610 @@
 <!DOCTYPE html>
 <html lang="en">
-<link rel="stylesheet" href="https://unpkg.com/7.css">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rebuilding the Website</title>
+  <meta name="theme-color" content="#2c78aa">
+  <meta name="description" content="SuperChavo - Linux enthusiast and creator of tools for Linux and Termux.">
+  <title>SuperChavo — Personal Website</title>
+  <link rel="icon" href="favi.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="7.css">
   <style>
+    :root {
+      --taskbar-height: 48px;
+    }
+
     * {
-      margin: 0;
-      padding: 0;
       box-sizing: border-box;
     }
+
+    html,
     body {
-      height: 100vh;
+      width: 100%;
+      min-width: 320px;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    body {
+      color: #202020;
+      font-family: "Segoe UI", Tahoma, Geneva, sans-serif;
+      background:
+        linear-gradient(rgba(31, 98, 145, 0.12), rgba(31, 98, 145, 0.12)),
+        url("bg.png") center / cover no-repeat;
+    }
+
+    .desktop {
+      position: relative;
+      width: 100%;
+      height: calc(100% - var(--taskbar-height));
+      padding: 18px;
+    }
+
+    .desktop-icons {
+      position: absolute;
+      z-index: 2;
+      display: grid;
+      gap: 8px;
+      width: 82px;
+    }
+
+    .desktop-icon {
+      appearance: none;
+      width: 82px;
+      min-height: 78px;
+      padding: 5px 3px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: white;
+      text-align: center;
+      text-shadow: 1px 1px 2px #000, 0 0 3px #000;
+      cursor: default;
+    }
+
+    .desktop-icon:hover,
+    .desktop-icon:focus-visible {
+      border-color: rgba(255, 255, 255, 0.55);
+      background: rgba(70, 155, 210, 0.35);
+      outline: none;
+    }
+
+    .desktop-icon .icon {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      margin: 0 auto 4px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 8px;
+      background: linear-gradient(135deg, #edf8ff, #72b8df);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45), inset 0 1px white;
+      color: #174d70;
+      font-size: 24px;
+      line-height: 1;
+      text-shadow: none;
+    }
+
+    .desktop-icon span:last-child {
+      display: block;
+      font-size: 12px;
+      line-height: 1.15;
+    }
+
+    .window {
+      position: absolute;
+      z-index: 10;
+      width: min(720px, calc(100% - 130px));
+      max-height: calc(100% - 28px);
+      left: 118px;
+      top: 24px;
+      resize: both;
+      overflow: auto;
+    }
+
+    .window[role="dialog"] {
+      position: absolute;
+      z-index: 10;
+      left: 118px;
+      top: 24px;
+      transform: none;
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .window.hidden {
+      display: none;
+    }
+
+    .window.minimized {
+      display: none;
+    }
+
+    .window.is-maximized {
+      left: 8px;
+      right: 8px;
+      top: 8px;
+      width: auto;
+      height: calc(100% - 16px);
+      max-height: none;
+      resize: none;
+    }
+
+    .window.is-maximized .window-body {
+      height: calc(100% - 31px);
+      max-height: none;
+    }
+
+    .window-body {
+      min-height: 430px;
+      max-height: calc(100vh - 150px);
+      overflow-y: auto;
+      background: #f4f4f2;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 20px;
+      align-items: center;
+      padding: 22px;
+      background: linear-gradient(135deg, #fff 0%, #edf6fb 58%, #dcecf7 100%);
+      border-bottom: 1px solid #d5d5d1;
+    }
+
+    .avatar {
+      width: 112px;
+      height: 112px;
+      border: 1px solid #7b929e;
+      border-radius: 50%;
+      background: #2784be;
+      object-fit: cover;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .hero h1 {
+      margin: 0 0 4px;
+      font-size: 28px;
+      font-weight: 400;
+      letter-spacing: -0.5px;
+    }
+
+    .hero p {
+      margin: 0;
+      color: #4c606c;
+    }
+
+    .tagline {
+      margin-top: 8px !important;
+      color: #285d7d !important;
+    }
+
+    .content {
+      padding: 20px 22px 18px;
+    }
+
+    .content h2 {
+      margin: 0 0 10px;
+      color: #194e70;
+      font-size: 16px;
+    }
+
+    .content p {
+      margin: 0 0 14px;
+      line-height: 1.55;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .project-card {
+      min-height: 112px;
+      padding: 12px;
+      border: 1px solid #b9c8d1;
+      background: #fff;
+      text-decoration: none;
+      color: #202020;
+      box-shadow: inset 0 1px #fff;
+    }
+
+    .project-card:hover,
+    .project-card:focus-visible {
+      border-color: #55a0cc;
+      background: #f2f8fc;
+      outline: none;
+    }
+
+    .project-card strong {
+      display: block;
+      margin-bottom: 6px;
+      color: #1f6288;
+    }
+
+    .project-card span {
+      display: block;
+      color: #5b5b5b;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .taskbar {
+      position: fixed;
+      z-index: 100;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: var(--taskbar-height);
+      display: flex;
+      align-items: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.8);
+      background:
+        linear-gradient(to bottom,
+          rgba(205, 231, 248, 0.96),
+          rgba(105, 167, 207, 0.94) 45%,
+          rgba(52, 123, 172, 0.96) 52%,
+          rgba(106, 171, 211, 0.96));
+      box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.42);
+    }
+
+    .start-button {
+      width: 78px;
+      height: 48px;
+      margin-left: 4px;
+      border: 0;
+      background:
+        radial-gradient(circle at 50% 45%, #8de54a 0 8%, #3fae2c 28%, #16752a 58%, #0b4c1b 100%);
+      border-radius: 0 28px 28px 0;
+      box-shadow: 2px 0 5px rgba(0, 0, 0, 0.45), inset 0 1px rgba(255, 255, 255, 0.85);
+      cursor: pointer;
+    }
+
+    .start-button::after {
+      content: "";
+      display: block;
+      width: 26px;
+      height: 26px;
+      margin: auto;
+      background: conic-gradient(from 45deg, #79b8ff 0 25%, #70e0af 0 50%, #ffd66c 0 75%, #ff8c75 0);
+      clip-path: polygon(0 12%, 45% 0, 45% 43%, 6% 50%, 45% 57%, 45% 100%, 0 88%);
+      filter: drop-shadow(0 1px 1px #fff);
+    }
+
+    .task {
+      height: 40px;
+      min-width: 180px;
+      margin-left: 10px;
+      padding: 0 12px;
+      border: 1px solid rgba(21, 74, 112, 0.65);
+      border-radius: 4px;
+      background: linear-gradient(rgba(255, 255, 255, 0.45), rgba(47, 111, 159, 0.38));
+      box-shadow: inset 0 1px rgba(255, 255, 255, 0.75);
+      color: white;
+      text-align: left;
+      text-shadow: 1px 1px 2px #245979;
+    }
+
+    .task.active {
+      background: linear-gradient(rgba(119, 183, 225, 0.65), rgba(25, 91, 144, 0.65));
+      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.35);
+    }
+
+    .tray {
+      margin-left: auto;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 14px;
+      border-left: 1px solid rgba(21, 74, 112, 0.35);
+      color: white;
+      text-shadow: 1px 1px 2px #245979;
+    }
+
+    .start-menu {
+      position: fixed;
+      z-index: 99;
+      left: 7px;
+      bottom: 50px;
+      width: 340px;
+      height: 390px;
+      display: grid;
+      grid-template-columns: 210px 130px;
+      border: 1px solid #507e9e;
+      border-radius: 7px 7px 3px 3px;
+      background: #eef5fa;
+      box-shadow: 0 5px 22px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+    }
+
+    .start-menu.hidden {
+      display: none;
+    }
+
+    .start-main {
+      padding: 10px;
+      background: #fff;
+    }
+
+    .start-main a {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      height: 50px;
+      padding: 6px 8px;
+      color: #222;
+      text-decoration: none;
+    }
+
+    .start-main a:hover {
+      background: #cce7f7;
+    }
+
+    .start-main .mini-icon {
+      width: 34px;
+      text-align: center;
+      font-size: 26px;
+    }
+
+    .start-side {
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      background-color: #0f172a;
-      color: #f8fafc;
-      font-family: system-ui, -apple-system, sans-serif;
-      text-align: center;
-      padding: 20px;
+      justify-content: flex-end;
+      gap: 4px;
+      padding: 10px 8px;
+      background: #dfeaf2;
+      border-left: 1px solid #c4d4df;
     }
-    h1 {
-      font-size: 2.5rem;
-      letter-spacing: 1px;
-      margin-bottom: 16px;
+
+    .start-side a,
+    .start-side button {
+      height: 38px;
+      border: 0;
+      background: transparent;
+      color: #1c4d70;
+      text-align: left;
+      text-decoration: none;
+      cursor: pointer;
     }
-    p {
-      font-size: 1.15rem;
-      color: #94a3b8;
-      max-width: 550px;
-      line-height: 1.6;
+
+    .start-side a:hover,
+    .start-side button:hover {
+      background: #c5ddec;
+    }
+
+    @media (max-width: 680px) {
+      .desktop {
+        padding: 8px;
+      }
+
+      .desktop-icons {
+        position: relative;
+        grid-template-columns: repeat(3, 82px);
+        width: 100%;
+      }
+
+      .window {
+        left: 8px;
+        right: 8px;
+        top: 112px;
+        width: auto;
+        max-width: none;
+        height: calc(100% - 130px);
+      }
+
+      .window[role="dialog"] {
+        left: 8px;
+        right: 8px;
+        top: 112px;
+        width: auto;
+      }
+
+      .window-body {
+        min-height: 0;
+        max-height: calc(100vh - 210px);
+      }
+
+      .hero {
+        grid-template-columns: 72px 1fr;
+        gap: 12px;
+        padding: 14px;
+      }
+
+      .avatar {
+        width: 72px;
+        height: 72px;
+      }
+
+      .hero h1 {
+        font-size: 21px;
+      }
+
+      .projects {
+        grid-template-columns: 1fr;
+      }
+
+      .task {
+        min-width: 0;
+        width: 150px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .tray span:first-child {
+        display: none;
+      }
+
+      .start-menu {
+        width: min(340px, calc(100% - 14px));
+      }
     }
   </style>
 </head>
 <body>
-  <h1>COMING SOON</h1>
-  <p>We are remaking the website as it was too ai slop before, the website is now not gonna be a xde thing, the icon wont change but welp, rebuilding the website!</p>
-  <div class="win7">
-  <button>A Win7-styled button</button>
-  </div>
+  <main class="desktop" aria-label="Desktop">
+    <nav class="desktop-icons" aria-label="Desktop shortcuts">
+      <button class="desktop-icon" type="button" data-open="profile-window">
+        <span class="icon"><img src="favi.svg" alt="" width="34" height="34"></span>
+        <span>SuperChavo</span>
+      </button>
+      <a class="desktop-icon" href="https://github.com/Superchavo" target="_blank" rel="noreferrer">
+        <span class="icon">GH</span>
+        <span>GitHub</span>
+      </a>
+      <a class="desktop-icon" href="/NeeXtraRepo/">
+        <span class="icon">N+</span>
+        <span>NeeXtra Repo</span>
+      </a>
+    </nav>
+
+    <section class="window" id="profile-window" role="dialog" aria-label="SuperChavo profile">
+      <div class="title-bar">
+        <div class="title-bar-text">SuperChavo - Personal</div>
+        <div class="title-bar-controls">
+          <button type="button" aria-label="Minimize" data-action="minimize"></button>
+          <button type="button" aria-label="Maximize" data-action="maximize"></button>
+          <button type="button" aria-label="Close" data-action="close"></button>
+        </div>
+      </div>
+      <div class="window-body">
+        <header class="hero">
+          <img class="avatar" src="favi.svg" alt="SuperChavo">
+          <div>
+            <h1>SuperChavo</h1>
+            <p>Linux tinkerer • Termux tools • Open-source maker</p>
+            <p class="tagline">I build useful things and break them apart to learn more.</p>
+          </div>
+        </header>
+        <div class="content">
+          <h2>About me</h2>
+          <p>
+            Hi there! I'm a KDE and Linux enthusiast who creates tools for Linux and Termux.
+            I enjoy open source, clean interfaces, and projects that make a terminal feel more
+            powerful and personal.
+          </p>
+
+          <h2>Selected projects</h2>
+          <div class="projects">
+            <a class="project-card" href="/NeeXtraRepo/">
+              <strong>NeeXtra Repo</strong>
+              <span>Unofficial packages and tools for the Termux ecosystem.</span>
+            </a>
+            <a class="project-card" href="https://github.com/Superchavo" target="_blank" rel="noreferrer">
+              <strong>GitHub</strong>
+              <span>Source code, experiments, repositories, and community work.</span>
+            </a>
+            <a class="project-card" href="/scratch/">
+              <strong>Scratch</strong>
+              <span>Creative projects and my profile on Scratch.</span>
+            </a>
+          </div>
+
+          <div class="social-row">
+            <a class="button" href="https://github.com/Superchavo" target="_blank" rel="noreferrer">View GitHub</a>
+            <a class="button" href="/NeeXtraRepo/">Browse packages</a>
+          </div>
+        </div>
+        <div class="status-bar">
+          <p class="status-bar-field">Profile: SuperChavo</p>
+          <p class="status-bar-field">Linux / Open Source</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="start-menu hidden" id="start-menu" aria-label="Start menu">
+    <div class="start-main">
+      <a href="https://github.com/Superchavo" target="_blank" rel="noreferrer">
+        <span class="mini-icon">GH</span>
+        <span>GitHub profile</span>
+      </a>
+      <a href="/NeeXtraRepo/">
+        <span class="mini-icon">N+</span>
+        <span>NeeXtra Repository</span>
+      </a>
+      <a href="/scratch/">
+        <span class="mini-icon">S</span>
+        <span>Scratch</span>
+      </a>
+    </div>
+    <div class="start-side">
+      <a href="#" data-open="profile-window">Documents</a>
+      <a href="https://github.com/Superchavo" target="_blank" rel="noreferrer">GitHub</a>
+      <button type="button" data-action="clock">Time</button>
+    </div>
+  </aside>
+
+  <footer class="taskbar" aria-label="Taskbar">
+    <button class="start-button" id="start-button" type="button" aria-label="Start" aria-expanded="false"></button>
+    <button class="task active" id="profile-task" type="button" data-open="profile-window">SuperChavo - Personal</button>
+    <div class="tray">
+      <span>Linux</span>
+      <time id="clock">00:00</time>
+    </div>
+  </footer>
+
+  <script>
+    const profileWindow = document.getElementById("profile-window");
+    const profileTask = document.getElementById("profile-task");
+    const startMenu = document.getElementById("start-menu");
+    const startButton = document.getElementById("start-button");
+
+    function setWindowVisible(visible) {
+      profileWindow.classList.remove("minimized");
+      profileWindow.classList.toggle("hidden", !visible);
+      profileTask.classList.toggle("active", visible);
+      if (visible) profileWindow.style.zIndex = "20";
+    }
+
+    document.querySelectorAll("[data-open]").forEach((control) => {
+      control.addEventListener("click", (event) => {
+        const id = control.dataset.open;
+        if (id === "profile-window") {
+          event.preventDefault();
+          setWindowVisible(true);
+          startMenu.classList.add("hidden");
+          startButton.setAttribute("aria-expanded", "false");
+        }
+      });
+    });
+
+    document.querySelectorAll("[data-action]").forEach((control) => {
+      control.addEventListener("click", () => {
+        const action = control.dataset.action;
+        if (action === "close") setWindowVisible(false);
+        if (action === "minimize") profileWindow.classList.add("minimized");
+        if (action === "maximize") profileWindow.classList.toggle("is-maximized");
+      });
+    });
+
+    startButton.addEventListener("click", () => {
+      const open = startMenu.classList.toggle("hidden");
+      startButton.setAttribute("aria-expanded", String(!open));
+    });
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById("clock").textContent =
+        now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
 </body>
 </html>
