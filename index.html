@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#2c78aa">
+  <meta name="theme-color" content="#0878d1">
   <meta name="description" content="SuperChavo - Linux enthusiast and creator of tools for Linux and Termux.">
   <title>SuperChavo — Personal Website</title>
-  <link rel="icon" href="profile.jpeg?v=2" type="image/jpeg">
+  <link rel="icon" href="favi.svg?v=3" type="image/svg+xml">
   <link rel="stylesheet" href="7.css">
   <style>
     :root {
@@ -29,9 +29,7 @@
     body {
       color: #202020;
       font-family: "Segoe UI", Tahoma, Geneva, sans-serif;
-      background:
-        linear-gradient(rgba(31, 98, 145, 0.12), rgba(31, 98, 145, 0.12)),
-        url("bg.png") center / cover no-repeat;
+      background: url("win7-background.png") center / cover no-repeat;
     }
 
     .desktop {
@@ -96,8 +94,9 @@
       z-index: 10;
       width: min(720px, calc(100% - 130px));
       max-height: calc(100% - 28px);
-      left: 118px;
-      top: 24px;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
       resize: both;
       overflow: auto;
     }
@@ -105,9 +104,9 @@
     .window[role="dialog"] {
       position: absolute;
       z-index: 10;
-      left: 118px;
-      top: 24px;
-      transform: none;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
       opacity: 1;
       visibility: visible;
     }
@@ -124,6 +123,7 @@
       left: 8px;
       right: 8px;
       top: 8px;
+      transform: none;
       width: auto;
       height: calc(100% - 16px);
       max-height: none;
@@ -420,6 +420,7 @@
         right: 8px;
         top: 112px;
         width: auto;
+        transform: none;
       }
 
       .window-body {
