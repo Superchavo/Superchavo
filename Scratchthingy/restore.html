@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Restoring Scratch OC…</title>
+  <link rel="icon" href="../favi.svg" type="image/svg+xml">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .preview {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #000;
+    }
+
+    .preview-image {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      object-fit: contain;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <main class="preview">
+    <img class="preview-image" src="meme.jpeg" alt="A cat laughing during the OC restoration preview">
+  </main>
+  <audio id="meme-audio" src="cat-laugh.mp3" autoplay preload="auto"></audio>
+  <p class="visually-hidden" id="status" role="status" aria-live="polite">Starting restoration preview…</p>
+  <script>
+    const audio = document.getElementById("meme-audio");
+    const status = document.getElementById("status");
+    let redirectTimer;
+
+    function startReturnCountdown() {
+      if (redirectTimer) return;
+
+      status.textContent = "Restoration preview complete. Returning to the normal site in ten seconds.";
+      redirectTimer = setTimeout(() => {
+        window.location.replace("../");
+      }, 10000);
+    }
+
+    async function startAudio() {
+      if (audio.ended || !audio.paused) return;
+      try {
+        await audio.play();
+        status.textContent = "Restoration preview playing.";
+      } catch {
+        status.textContent = "Audio is blocked by the browser. Tap the image to try again.";
+      }
+    }
+
+    audio.addEventListener("ended", startReturnCountdown);
+    audio.addEventListener("error", () => {
+      status.textContent = "Audio could not be loaded.";
+    });
+
+    document.addEventListener("pointerdown", startAudio);
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") startAudio();
+    });
+
+    audio.play().then(() => {
+      status.textContent = "Restoration preview playing.";
+    }).catch(() => {
+      status.textContent = "Audio is blocked by the browser. Tap the image to start it.";
+    });
+  </script>
+</body>
+</html>
