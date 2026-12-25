@@ -598,11 +598,24 @@
     </div>
   </footer>
 
+  <audio id="background-music" autoplay loop preload="none">
+    <source src="https://archive.org/download/TuxRacerOST/Tux%20Racer%20OST%20-%20Track%2001%20-%20Start%20Menu.mp3" type="audio/mpeg">
+  </audio>
+
   <script>
     const profileWindow = document.getElementById("profile-window");
     const profileTask = document.getElementById("profile-task");
     const startMenu = document.getElementById("start-menu");
     const startButton = document.getElementById("start-button");
+    const backgroundMusic = document.getElementById("background-music");
+
+    function startBackgroundMusic() {
+      backgroundMusic.play().catch(() => {
+        document.addEventListener("click", startBackgroundMusic, { once: true });
+      });
+    }
+
+    startBackgroundMusic();
 
     function setWindowVisible(visible) {
       profileWindow.classList.remove("minimized");
